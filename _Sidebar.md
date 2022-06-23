@@ -4,9 +4,10 @@
   <li><a href="https://github.com/Quillraven/Fleks/wiki">Welcome to Fleks</a>
     <ul>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup">Setup</a></li>
+      <li><a href="https://github.com/Quillraven/Fleks/wiki/Examples">Examples games</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/World">World</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/System">System</a></li>
-      <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity_and_Components">Entity and Components</a></li>
+      <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity">Entity and Components</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Family">Family</a></li>
     </ul>
   </li>
