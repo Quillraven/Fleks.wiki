@@ -6,4 +6,5 @@
 
 ## KMP
 
-- [KorGE Fleks example by jobe-m](https://github.com/korlibs/korge/tree/main/samples/fleks-ecs)
+- Fleks example [fleks-ecs](https://github.com/korlibs/korge/tree/main/samples/fleks-ecs) in the Korge repo 
+- Standalone Korge "Hello World!" project [korge-fleks-hello-world](https://github.com/jobe-m/korge-fleks-hello-world) with basic Fleks setup
