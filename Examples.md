@@ -1,6 +1,7 @@
 ## JVM
 
 - In [Dinoleon by Quillraven](https://github.com/Quillraven/Dinoleon) you play a dinosaur chamaeleon creature that needs to avoid moving scanning areas by adjusting its color to the scan area's color.
+- In [Mystic Woods by Quillraven](https://github.com/Quillraven/MysticWoods) you control a player in a top down adventure RPG example game. There is also a YoutTube video tutorial series linked on that repository site to go through the code step by step.
 - In [Starfish Collector by mariorez](https://github.com/mariorez/libktx-starfish-fleks) you play a turtle and swim around the ocean floor while looking for a starfish.
 - In [Space Rocks by mariorez](https://github.com/mariorez/libktx-space-rocks) you control a spaceship, whose goal is to shoot lasers and destroy rocks that are flying around the screen.
 
