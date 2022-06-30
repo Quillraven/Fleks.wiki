@@ -31,7 +31,9 @@ is automatically available as a dependency like any `ComponentMapper`.
 Here is an example of a listener that reacts on add/remove of a `Box2dComponent` and destroys the [body](https://libgdx.com/wiki/extensions/physics/box2d#objectsbodies)
 when the component gets removed from an entity:
 
-#### JVM
+<details><summary><h4>JVM snippet</h2></summary>
+<p>
+
 ```Kotlin
 data class Box2dComponent{
     lateinit var body: Body
@@ -66,7 +68,12 @@ fun main() {
 }
 ```
 
-#### KMP
+</p>
+</details>
+
+<details><summary><h4>KMP snippet</h2></summary>
+<p>
+
 ```Kotlin
 data class Box2dComponent{
     lateinit var body: Body
@@ -100,3 +107,6 @@ fun main() {
     }
 }
 ```
+
+</p>
+</details>
