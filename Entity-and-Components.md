@@ -1,5 +1,3 @@
-### Entity and Components
-
 To create and add entities to a world use the `entity` function of the world. Let's create an entity with a `PositionComponent` and `SpriteComponent`:
 
 ```Kotlin
