@@ -24,7 +24,7 @@ to configure it accordingly:
 
 Here is an example that creates a world for 1000 entities with two systems, one ComponentListener and one injectable:
 
-**JVM**
+#### JVM
 ```Kotlin
 val w = world {
     entityCapacity = 1000
@@ -44,7 +44,7 @@ val w = world {
 }
 ```
 
-**KMP**
+#### KMP
 ```Kotlin
 val w = world {
     entityCapacity = 1000
