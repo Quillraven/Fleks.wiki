@@ -7,7 +7,7 @@
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Examples">Example games and projects</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/World">World</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/System">System</a></li>
-      <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity">Entity and Components</a></li>
+      <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity-and-Components">Entity and Components</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Family">Family</a></li>
     </ul>
   </li>
