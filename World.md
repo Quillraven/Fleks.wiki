@@ -1,5 +1,3 @@
-### World
-
 The core of Fleks is the `World` which is the container for entities, components, systems and families. It is the object that you
 need to update your systems.
 
