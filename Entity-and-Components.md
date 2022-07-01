@@ -29,7 +29,7 @@ is automatically available as a dependency like any `ComponentMapper`.
 Here is an example of a listener that reacts on add/remove of a `Box2dComponent` and destroys the [body](https://libgdx.com/wiki/extensions/physics/box2d#objectsbodies)
 when the component gets removed from an entity:
 
-<details><summary><h4>JVM snippet</h2></summary>
+<details><summary><h4>JVM snippet</h4></summary>
 <p>
 
 ```Kotlin
@@ -69,7 +69,7 @@ fun main() {
 </p>
 </details>
 
-<details><summary><h4>KMP snippet</h2></summary>
+<details><summary><h4>KMP snippet</h4></summary>
 <p>
 
 ```Kotlin
