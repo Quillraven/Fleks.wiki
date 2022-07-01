@@ -1,3 +1,5 @@
+### Welcome to the Fleks wiki!
+
 Fleks is currently coming in two different flavors which have parallel releases. The goal for the future is to combine them into a single version.
 The two flavors are:
 - **JVM** which can be used for any backend that supports a JVM like native Java applications or Android
