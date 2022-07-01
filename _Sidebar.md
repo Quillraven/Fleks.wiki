@@ -1,7 +1,7 @@
 ### Table of Contents
 ***
 <ul>
-  <li><a href="https://github.com/Quillraven/Fleks/wiki">Welcome to Fleks</a>
+  <li><a href="https://github.com/Quillraven/Fleks/wiki/Welcome-to-the-Fleks-wiki!">Welcome to Fleks</a>
     <ul>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup">Setup</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Examples">Example games and projects</a></li>
