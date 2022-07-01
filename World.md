@@ -22,7 +22,7 @@ to configure it accordingly:
 
 Here is an example that creates a world for 1000 entities with two systems, one ComponentListener and one injectable:
 
-<details><summary><h4>JVM snippet</h2></summary>
+<details><summary><h4>JVM snippet</h4></summary>
 <p>
 
 ```Kotlin
@@ -47,7 +47,7 @@ val w = world {
 </p>
 </details>
 
-<details><summary><h4>KMP snippet</h2></summary>
+<details><summary><h4>KMP snippet</h4></summary>
 <p>
 
 ```Kotlin
