@@ -1,4 +1,4 @@
-### Welcome to the Fleks wiki!
+# Welcome to the Fleks wiki!
 
 Fleks is currently coming in two different flavors which have parallel releases. The goal for the future is to combine them into a single version.
 The two flavors are:
