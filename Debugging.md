@@ -69,7 +69,7 @@ The combination of those two provides a very efficient and fast way to be able t
 
 ----
 
-The **cmpMasks** contain the information what kind of components an entity has. This information is stored in a BitArray. The index of the bit relates to the ComponentMapper ID mentioned above. Let's have a look again and our entity 3 from the top. It has a Position and Move component. The Position ComponentMapper has ID 0 and the Move ComponentMapper has ID 1. This means that the component mask for entity 3 has the bits set at index 0 and 1 and all other bits are set to 0. Therefore, the component mask is showing **11** because trailing zeroes are cut off by the toString implementation of the BitArray.
+The **cmpMasks** contain the information what kind of components an entity has. This information is stored in a BitArray. The index of the bit relates to the ComponentMapper ID mentioned above. Let's have a look again on our entity 3 from the top. It has a Position and Move component. The Position ComponentMapper has ID 0 and the Move ComponentMapper has ID 1. This means that the component mask for entity 3 has the bits set at index 0 and 1 and all other bits are set to 0. Therefore, the component mask is showing **11** because trailing zeroes are cut off by the toString implementation of the BitArray.
 
 In the example we can also see that entity 0 has a component mask of **0** which means it has no components.
 
