@@ -35,9 +35,26 @@ If the functionality described above is not sufficient then here is some more de
 ![image](https://user-images.githubusercontent.com/93260/184114990-03d00fb7-f156-4d32-af3e-57fad9b8073d.png)
 
 You can see that there are three services in a world:
-- SystemService: responsible for creating and updating systems.
-- ComponentService: responsible for maintaining ComponentMapper and components.
-- EntityService: responsible for maintaining entities.
+- **SystemService**: responsible for creating and updating systems.
+- **ComponentService**: responsible for maintaining ComponentMapper and components.
+- **EntityService**: responsible for maintaining entities.
+
+In addition the world keeps a reference to all families to avoid creating the same family multiple times.
+
+### SystemService
+
+The system service is very simple. It creates all the systems provided in the world configuration and stores them to update them accordingly when `world.update` is called.
+
+![image](https://user-images.githubusercontent.com/93260/184115889-e2ff4d07-ac97-404a-8ff0-0f1687deac5b.png)
+
+### ComponentService
+
+The component service creates all the necessary ComponentMapper instances which are responsible to maintain the component data of one specific component for all entities. Each mapper has a unique ID which is used for certain lookups. We will have a look into this ID in more detail when we come to the EntityService in the next section.
+
+Also, each mapper has an array of components of one specific type. The index of the array is the ID of an entity. Here is an example of a ComponentMapper for a Move component. We can see that entity 3, 6, 9 and 12 have such a component: 
+
+![image](https://user-images.githubusercontent.com/93260/184116356-daf7929c-716b-4757-b79a-b8ac267040df.png)
+
 
 
 
