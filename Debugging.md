@@ -61,12 +61,16 @@ The entity service is responsible to maintain entity data which also includes th
 
 ![image](https://user-images.githubusercontent.com/93260/184118169-da988753-816d-4844-bd29-b455b5447f46.png)
 
+----
+
 You might wonder why there are `removedEntities` and `recycledEntities`. They actually contain the same information. However, `recycledEntities` is an ArrayDeque which is a very fast way to add/remove values at the end or beginning but it is not that fast to lookup a value like finding out if an entity is already removed/recycled. The `removedEntities` is a BitArray which is very efficient to lookup a value but slower for other operations like finding out if there is any entity removed/recycled.
 
 The combination of those two provides a very efficient and fast way to be able to add and remove a recycled entity and also to lookup if an entity is already removed.
 
+----
 
+The **cmpMasks** contain the information what kind of components an entity has. This information is stored in a BitArray. The index of the bit relates to the ComponentMapper ID mentioned above. Let's have a look again and our entity 3 from the top. It has a Position and Move component. The Position ComponentMapper has ID 0 and the Move ComponentMapper has ID 1. This means that the component mask for entity 3 has the bits set at index 0 and 1 and all other bits are set to 0. Therefore, the component mask is showing **11** because trailing zeroes are cut off by the toString implementation of the BitArray.
 
+In the example we can also see that entity 0 has a component mask of **0** which means it has no components.
 
-
-
+![image](https://user-images.githubusercontent.com/93260/184119585-8f4bed96-5ab4-4ec1-b97b-934c2679b815.png)
