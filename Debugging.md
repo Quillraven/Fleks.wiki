@@ -55,6 +55,16 @@ Also, each mapper has an array of components of one specific type. The index of 
 
 ![image](https://user-images.githubusercontent.com/93260/184116356-daf7929c-716b-4757-b79a-b8ac267040df.png)
 
+### EntityService
+
+The entity service is responsible to maintain entity data which also includes the component configuration of a specific entity. A component configuration is simply the type of components that an entity has. It is called a component mask in Fleks (=cmpMasks). Also, the service keeps track of which ID will be used for the next entity and the already removed entities which are recycled and reused for future create calls.
+
+![image](https://user-images.githubusercontent.com/93260/184118169-da988753-816d-4844-bd29-b455b5447f46.png)
+
+You might wonder why there are `removedEntities` and `recycledEntities`. They actually contain the same information. However, `recycledEntities` is an ArrayDeque which is a very fast way to add/remove values at the end or beginning but it is not that fast to lookup a value like finding out if an entity is already removed/recycled. The `removedEntities` is a BitArray which is very efficient to lookup a value but slower for other operations like finding out if there is an entity removed/recycled.
+
+The combination of those two provides a very efficient and fast way to be able to add and remove a recycled entity and also to lookup if an entity is already removed.
+
 
 
 
