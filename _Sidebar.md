@@ -9,6 +9,7 @@
       <li><a href="https://github.com/Quillraven/Fleks/wiki/System">System</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity-and-Components">Entity and Components</a></li>
       <li><a href="https://github.com/Quillraven/Fleks/wiki/Family">Family</a></li>
+      <li><a href="https://github.com/Quillraven/Fleks/wiki/Debugging">Debugging</a></li>
     </ul>
   </li>
 </ul>
