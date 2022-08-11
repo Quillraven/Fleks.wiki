@@ -61,7 +61,7 @@ The entity service is responsible to maintain entity data which also includes th
 
 ![image](https://user-images.githubusercontent.com/93260/184118169-da988753-816d-4844-bd29-b455b5447f46.png)
 
-You might wonder why there are `removedEntities` and `recycledEntities`. They actually contain the same information. However, `recycledEntities` is an ArrayDeque which is a very fast way to add/remove values at the end or beginning but it is not that fast to lookup a value like finding out if an entity is already removed/recycled. The `removedEntities` is a BitArray which is very efficient to lookup a value but slower for other operations like finding out if there is an entity removed/recycled.
+You might wonder why there are `removedEntities` and `recycledEntities`. They actually contain the same information. However, `recycledEntities` is an ArrayDeque which is a very fast way to add/remove values at the end or beginning but it is not that fast to lookup a value like finding out if an entity is already removed/recycled. The `removedEntities` is a BitArray which is very efficient to lookup a value but slower for other operations like finding out if there is any entity removed/recycled.
 
 The combination of those two provides a very efficient and fast way to be able to add and remove a recycled entity and also to lookup if an entity is already removed.
 
