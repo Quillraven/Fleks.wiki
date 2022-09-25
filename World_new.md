@@ -19,7 +19,7 @@ to configure it accordingly:
 - Use `systems` to add a system to your world. The order in which they are added is the order in which they are called
   when calling `world.update`. This block must come last in case you are using `ComponentHook`s or `FamilyHook`s (see below).
 
-Here is an example that creates a world for 1000 entities with two systems, one ComponentHook and one injectable:
+Here is an example that creates a world for 1000 entities with two systems, a ComponentHook for a Box2dComponent and one injectable:
 
 ```Kotlin
 val w = world(entityCapacity = 1000) {
