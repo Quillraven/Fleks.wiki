@@ -9,8 +9,9 @@
       <ul>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup_new">Setup</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/World_new">World</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity_new">Entity</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/Component_new">Component</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/System_new">System</a></li>
-        <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity-and-Components_new">Entity and Components</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/Family_new">Family</a></li>
       </ul>
       <li><strong>(old) 1.x</strong></li>
