@@ -71,6 +71,10 @@ fun main() {
     with(world) {
         // access and modify the position
         entity[Position].x = 5f
+        // access in case you are not sure if an entity has a component or not
+        entity.getOrNull(Position)?.let { position ->
+            // ...
+        }
 
         // Check if an entity has a position. There is also a 'hasNo' version.
         if (entity has Position) {
