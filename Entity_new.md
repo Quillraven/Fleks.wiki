@@ -55,6 +55,7 @@ class Box2dComponent : Component<Box2dComponent> {
 
 fun main() {
     val b2dWorld = com.badlogic.gdx.physics.box2d.World()
+
     val world = world {
         injectables {
             add(b2dWorld)
@@ -64,6 +65,21 @@ fun main() {
             // register hooks
             onAdd(Box2dComponent, Box2dComponent.onAdd)
             onRemove(Box2dComponent, Box2dComponent.onRemove)
+        }
+    }
+
+    val entity = world.entity {
+        // this triggers the onAdd hook
+        it += Box2dComponent()
+    }
+
+    // to update an entity outside a system, family or hook, use Kotlin's "with"
+    // to run code in context of a World. This enables certain entity extension functions.
+    with(world) {
+        // Use 'configure' to update the components of an entity.
+        entity.configure {
+            // this triggers the onRemove hook
+            entity -= Box2dComponent
         }
     }
 }
