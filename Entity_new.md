@@ -29,7 +29,7 @@ fun main() {
 ```
 
 There might be situations where you need to execute a specific code when a component gets added or removed from an entity.
-This can be done via a `ComponentHook` in Fleks. It is a function that gets executed within the context of the `World` of the entity that gets a specific component added or removed. Refer to the [World wiki](https://github.com/Quillraven/Fleks/wiki/World_new) for details on how to register a `ComponentHook`.
+This can be done via a `ComponentHook` in Fleks. It is a function that gets executed within the context of the `World` of the entity that gets a specific component added or removed.
 
 Here is an example of a hook that reacts on add/remove of a `Box2dComponent` and destroys the [body](https://libgdx.com/wiki/extensions/physics/box2d#objectsbodies)
 when the component gets removed from an entity:
