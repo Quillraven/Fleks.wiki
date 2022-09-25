@@ -23,22 +23,22 @@ Here is an example that creates a world for 1000 entities with two systems, one 
 
 ```Kotlin
 val w = world(entityCapacity = 1000) {
-	injectables {
-		add(b2dWorld)
-	}
+    injectables {
+        add(b2dWorld)
+    }
 
-	components {
-		onAdd(Box2dComponent) { entity, b2dCmp ->
+    components {
+        onAdd(Box2dComponent) { entity, b2dCmp ->
 
-		}
-		onRemove(Box2dComponent) { entity, b2dCmp ->
+        }
+        onRemove(Box2dComponent) { entity, b2dCmp ->
 
-		}
-	}
+        }
+    }
 	
-	systems {
-		add(MoveSystem())
-		add(PhysicSystem())
-	}
+    systems {
+        add(MoveSystem())
+        add(PhysicSystem())
+    }
 }
 ```
