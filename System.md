@@ -127,10 +127,12 @@ class AnimationSystem : IteratingSystem(
 }
 ```
 
-If you need to modify the component configuration of an entity then this can be done via the `Entity.configure` function. The purpose of this function is performance reasons to trigger internal calculations of Fleks only once instead of each time a component gets added or removed. Inside `configure` you get access to three special entity extension functions:
+If you need to modify the component configuration of an entity then this can be done via the `Entity.configure` function. Inside `configure` you get access to three special entity extension functions:
 - `+=`: adds a component to an entity
 - `-=`: removes a component from an entity
 - `addOrUpdate`: updates an existing component. If there is no component yet, then it will be added before executing the update
+
+The reason why the modification of components (=add and remove) is happening in a separate function is performance. Adding/removing components of an entity defines to which family it belongs. Checking if an entity is part of a family is a rather expensive operation. To avoid this calculation each time a component gets added/removed, we can optimize that to only do it once at the end when all modifications are done (=end of `configure` block). This is similar to how the `world.entity` function is working. It does this calculation also only once at the end of the `entity` block when all components are added to the newly created entity.
 
 Let's see how a system can look like that adds a `DeadComponent` to an entity and removes a `LifeComponent` when its
 hitpoints are <= 0. In addition it adds 5 damage if it has more than 0 hitpoints:
