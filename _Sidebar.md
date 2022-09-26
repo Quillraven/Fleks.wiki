@@ -16,11 +16,11 @@
       </ul>
       <li><strong>(old) 1.x</strong></li>
       <ul>
-        <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup">Setup</a></li>
-        <li><a href="https://github.com/Quillraven/Fleks/wiki/World">World</a></li>
-        <li><a href="https://github.com/Quillraven/Fleks/wiki/System">System</a></li>
-        <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity-and-Components">Entity and Components</a></li>
-        <li><a href="https://github.com/Quillraven/Fleks/wiki/Family">Family</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup-(old)">Setup</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/World-(old)">World</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/System-(old)">System</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity-and-Components-(old)">Entity and Components</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/Family-(old)">Family</a></li>
       </ul>
     </ul>
   </li>
