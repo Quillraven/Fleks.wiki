@@ -109,7 +109,7 @@ class AnimationSystem : IteratingSystem(
 }
 ```
 
-Often, an `IteratingSystem` needs access to the components of an entity. Let's see how we can access the `PositionComponent` of an entity in the system above. For more details on what other functions are available, please check out the [Component wiki section](https://github.com/Quillraven/Fleks/wiki/Component_new):
+Often, an `IteratingSystem` needs access to the components of an entity. Let's see how we can access the `PositionComponent` of an entity in the system above. For more details on what other functions are available, please check out the [Component wiki section](https://github.com/Quillraven/Fleks/wiki/Component):
 
 ```Kotlin
 class Position : Component<Position> {
