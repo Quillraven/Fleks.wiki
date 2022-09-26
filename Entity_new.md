@@ -35,6 +35,8 @@ Here is an example of a hook that reacts on add/remove of a `Box2dComponent` and
 when the component gets removed from an entity:
 
 ```Kotlin
+import com.badlogic.gdx.physics.box2d.World as PhysicWorld
+
 class Box2dComponent : Component<Box2dComponent> {
     lateinit var body: Body
 
@@ -42,7 +44,7 @@ class Box2dComponent : Component<Box2dComponent> {
 
     companion object : ComponentType<Box2dComponent>() {
         val onAdd: ComponentHook<Box2dComponent> = { entity, b2dCmp ->
-            b2dCmp.body = b2dWorld.createBody( /* body creation code omitted */)
+            b2dCmp.body = inject<PhysicWorld>b2dWorld.createBody( /* body creation code omitted */)
             b2dCmp.body.userData = entity
         }
 
@@ -54,7 +56,7 @@ class Box2dComponent : Component<Box2dComponent> {
 }
 
 fun main() {
-    val b2dWorld = com.badlogic.gdx.physics.box2d.World()
+    val b2dWorld = PhysicWorld()
 
     val world = world {
         injectables {
