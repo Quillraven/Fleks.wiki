@@ -44,7 +44,7 @@ class Box2dComponent : Component<Box2dComponent> {
 
     companion object : ComponentType<Box2dComponent>() {
         val onAdd: ComponentHook<Box2dComponent> = { entity, b2dCmp ->
-            b2dCmp.body = inject<PhysicWorld>b2dWorld.createBody( /* body creation code omitted */)
+            b2dCmp.body = inject<PhysicWorld>.createBody( /* body creation code omitted */)
             b2dCmp.body.userData = entity
         }
 
