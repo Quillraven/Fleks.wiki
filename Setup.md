@@ -19,11 +19,11 @@ implementation 'io.github.quillraven.fleks:Fleks:2.2'
 #### Gradle (Kotlin)
 
 ```kotlin
-implementation("io.github.quillraven.fleks:Fleks:2.0")
+implementation("io.github.quillraven.fleks:Fleks:2.2")
 ```
 
 #### KorGE
 
 ```kotlin
-dependencyMulti("io.github.quillraven.fleks:Fleks:2.0", registerPlugin = false)
+dependencyMulti("io.github.quillraven.fleks:Fleks:2.2", registerPlugin = false)
 ```
