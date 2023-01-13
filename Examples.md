@@ -13,5 +13,5 @@
 
 ## KMP
 
-- Fleks example [fleks-ecs](https://github.com/korlibs/korge/tree/main/samples/fleks-ecs) in the Korge repo.
-- Standalone Korge "Hello World!" project [korge-fleks-hello-world](https://github.com/jobe-m/korge-fleks-hello-world) with basic Fleks setup.
+- [An example](https://github.com/korlibs/korge-fleks) Fleks implementation using KorGe Game Engine in the Korge-fleks repo.
+- Standalone Korge "Hello World!" project [korge-fleks-hello-world](https://github.com/korlibs/korge-fleks-hello-world) with basic KorGe + Fleks setup.
