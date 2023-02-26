@@ -31,7 +31,9 @@ This will clear any entities of your world and restore the provided snapshot.
 It is also possible to load a snapshot of a single entity which will replace all its current components with the given snapshot. If the entity does not exist yet, then it will be created with the given id:
 
 ```kotlin
-world.loadSnapshotOf(entity, components)
+val eSnapshot = world.snapshotOf(Entity(3))
+
+world.loadSnapshotOf(Entity(3), eSnapshot)
 ```
 
 ## Further details
