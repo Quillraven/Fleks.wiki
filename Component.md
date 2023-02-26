@@ -26,7 +26,7 @@ data class Position(
 }
 ```
 
-It is also possible to use the same component for different purposes. E.g. let's imagine we have a Sprite component and want to distinguish between a foreground and background sprite. By implementing a more advanced `type` function we can achieve that:
+It is also possible to use the same component for different purposes. E.g. let's imagine we have a Sprite component and want to distinguish between a foreground and background sprite. By implementing a more advanced `type` function we can achieve that. The example also illustrates the usage of `componentTypeOf` which is a convenience function to create a `ComponentType`:
 
 ```kotlin
 data class Sprite(
@@ -41,8 +41,8 @@ data class Sprite(
     }
 
     companion object {
-        val SpriteForeground = object : ComponentType<Sprite>() {}
-        val SpriteBackground = object : ComponentType<Sprite>() {}
+        val SpriteForeground = componentTypeOf<Sprite>()
+        val SpriteBackground = componentTypeOf<Sprite>()
     }
 }
 ```
