@@ -28,6 +28,12 @@ world.loadSnapshot(snapshot)
 
 This will clear any entities of your world and restore the provided snapshot.
 
+It is also possible to load a snapshot of a single entity which will replace all its current components with the given snapshot. If the entity does not exist yet, then it will be created with the given id:
+
+```kotlin
+world.loadSnapshotOf(entity, components)
+```
+
 ## Further details
 
 If the functionality described above is not sufficient then here is some more details. Let`s have a look at a world with 128 entities (active and recycled):
