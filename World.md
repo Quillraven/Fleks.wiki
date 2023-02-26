@@ -18,8 +18,9 @@ to configure it accordingly:
 - Use `families` to register `FamilyHook`s to your world.
 - Use `systems` to add a system to your world. The order in which they are added is the order in which they are called
   when calling `world.update`. This block must come last in case you are using `ComponentHook`s or `FamilyHook`s (see below).
+- Use `onAddEntity` / `onRemoveEntity` to register `EntityHook`s.
 
-Here is an example that creates a world for 1000 entities with one injectable, two ComponentHooks for a Box2dComponent, two FamilyHooks and two systems:
+Here is an example that creates a world for 1000 entities with one injectable, two ComponentHooks for a Box2dComponent, two FamilyHooks, two EntityHooks and two systems:
 
 ```Kotlin
 val w = world(entityCapacity = 1000) {
@@ -49,6 +50,14 @@ val w = world(entityCapacity = 1000) {
     systems {
         add(MoveSystem())
         add(PhysicSystem())
+    }
+
+    onAddEntity { entity ->
+
+    }
+
+    onRemoveEntity { entity ->
+
     }
 }
 ```
