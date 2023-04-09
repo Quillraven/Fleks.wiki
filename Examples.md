@@ -4,6 +4,8 @@
 - In [Mystic Woods by Quillraven](https://github.com/Quillraven/MysticWoods/tree/fleks-2.0) you control a player in a top down adventure RPG example game. There is also a YoutTube video tutorial series linked on that repository site to go through the code step by step. **Note** that this game is an example for 1.6-JVM (=tutorial video series) and 2.0. There are two branches for this game. The fleks2 branch is the one for 2.0 API.
 - [Korge Fleks Hello World by jobe-m](https://github.com/korlibs/korge-fleks-hello-world) is a hello world template for KorGe game engine using Fleks ECS.
 - In [Treasure Quest by mariorez](https://github.com/mariorez/libktx-treasure-quest) you play a hero that helps to rid the land of flying bat-like creatures to get the promised treasure chest.
+- In [Mystic Garden by Quillraven](https://github.com/Quillraven/MysticGarden/tree/kotlin) you control a hero who is searching for his girl! He woke up in a dark mystical garden and needs to collect all crystals to activate a portal that might bring him back to her.
+This game also runs in the browser using TeaVM: [Link to play](https://quillraven.github.io/MysticGarden/)
 
 ## JVM
 
