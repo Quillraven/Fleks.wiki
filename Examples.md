@@ -1,4 +1,4 @@
-## 2.0
+## 2.x
 
 - In [Dinoleon by Quillraven](https://github.com/Quillraven/Dinoleon) you play a dinosaur chamaeleon creature that needs to avoid moving scanning areas by adjusting its color to the scan area's color.
 - In [Mystic Woods by Quillraven](https://github.com/Quillraven/MysticWoods/tree/fleks-2.0) you control a player in a top down adventure RPG example game. There is also a YoutTube video tutorial series linked on that repository site to go through the code step by step. **Note** that this game is an example for 1.6-JVM (=tutorial video series) and 2.0. There are two branches for this game. The fleks2 branch is the one for 2.0 API.
