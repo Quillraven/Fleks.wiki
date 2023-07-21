@@ -29,10 +29,10 @@ fun main() {
 ```
 
 There might be situations where you need to execute a specific code when a component gets added or removed from an entity.
-This can be done via a `ComponentHook` in Fleks. It is a function that gets executed within the context of the `World` of the entity that gets a specific component added or removed.
+This can be done via component lifecycle methods in Fleks. They are special methods (`onAdd` and `onRemove`) on a component that gets executed within the context of the `World` of the entity when that component gets added or removed.
 
-Here is an example of a hook that reacts on add/remove of a `Box2dComponent` and destroys the [body](https://libgdx.com/wiki/extensions/physics/box2d#objectsbodies)
-when the component gets removed from an entity:
+Here is an example of a component, `Box2dComponent`, that reacts to itself being added or removed to an entity. It also relies on injection, which requires a `World` context. When added to an entity it creates a [body](https://libgdx.com/wiki/extensions/physics/box2d#objectsbodies)
+and on removal it destroys it:
 
 ```Kotlin
 import com.badlogic.gdx.physics.box2d.World as PhysicWorld
@@ -42,17 +42,17 @@ class Box2dComponent : Component<Box2dComponent> {
 
     override fun type() = Box2dComponent
 
-    companion object : ComponentType<Box2dComponent>() {
-        val onAdd: ComponentHook<Box2dComponent> = { entity, b2dCmp ->
-            b2dCmp.body = inject<PhysicWorld>().createBody( /* body creation code omitted */)
-            b2dCmp.body.userData = entity
-        }
-
-        val onRemove: ComponentHook<Box2dComponent> = { entity, b2dCmp ->
-            b2dCmp.body.world.destroyBody(b2dCmp.body)
-            b2dCmp.body.userData = null
-        }
+    override fun World.onAdd(entity: Entity) {
+        body = inject<PhysicWorld>().createBody( /* body creation code omitted */)
+        body.userData = entity
     }
+
+    override fun World.onRemove(entity: Entity) {
+        body.world.destroyBody(body)
+        body.userData = null
+    }
+    
+    companion object : ComponentType<Box2dComponent>()
 }
 
 fun main() {
@@ -61,12 +61,6 @@ fun main() {
     val world = world {
         injectables {
             add(b2dWorld)
-        }
-
-        components {
-            // register hooks
-            onAdd(Box2dComponent, Box2dComponent.onAdd)
-            onRemove(Box2dComponent, Box2dComponent.onRemove)
         }
     }
 
