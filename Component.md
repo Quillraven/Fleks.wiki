@@ -60,7 +60,7 @@ data class Position(
 }
 
 fun main() {
-    val world = world { }
+    val world = configureWorld { }
 
     // creating an entity with a position component
     val entity = world.entity {
