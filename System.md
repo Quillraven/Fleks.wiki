@@ -269,7 +269,7 @@ class DebugSystem(
 }
 
 fun main() {
-    val world = world { /* configuration omitted */ }
+    val world = configureWorld { /* configuration omitted */ }
 
     // following call disposes the DebugSystem
     world.dispose()
@@ -282,7 +282,7 @@ The world's `forEach` function allows you to iterate over all active entities:
 
 ```Kotlin
 fun main() {
-    val world = world {}
+    val world = configureWorld {}
     val e1 = world.entity()
     val e2 = world.entity()
     val e3 = world.entity()
@@ -299,7 +299,7 @@ You can also create families outside a system and use them in a similar way like
 
 ```kotlin
 fun main() {
-    val world = world {}
+    val world = configureWorld {}
 
     // Retrieve a family. If a family with such a configuration already exists, then it will be returned.
     // There are no duplicate families.
