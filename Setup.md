@@ -5,7 +5,7 @@ To use Fleks add it as a dependency to your project. In the snippets below you w
 ```kotlin
 <dependency>
   <groupId>io.github.quillraven.fleks</groupId>
-  <artifactId>Fleks</artifactId>
+  <artifactId>Fleks-jvm</artifactId>
   <version>2.4</version>
 </dependency>
 ```
