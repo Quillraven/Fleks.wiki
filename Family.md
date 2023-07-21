@@ -41,7 +41,7 @@ fun main() {
 }
 ```
 
-Families also support `FamilyHook`s that allow you to react when an entity gets added to, or removed from a `family`. Such hooks can be created in a similar way you can create `ComponentHook`s via the world's configuration.
+Families also support `FamilyHook`s that allow you to react when an entity gets added to, or removed from a `family`. Such hooks can be created via the world's configuration.
 Here is an example:
 
 ```kotlin
