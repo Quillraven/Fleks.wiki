@@ -14,7 +14,6 @@ to configure it accordingly:
   property is to initialize internal collections and arrays with a proper size for your game to avoid a lot
   of `Array.copy` calls in the background which are slow.
 - Use `injectables` to register injectables to your world that can be accessed anywhere within a Fleks context or from outside via a `World` instance.
-- Use `components` to register `ComponentHook`s.
 - Use `families` to register `FamilyHook`s to your world.
 - Use `systems` to add a system to your world. The order in which they are added is the order in which they are called
   when calling `world.update`.
