@@ -10,6 +10,7 @@
         <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup">Setup</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/World">World</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity">Entity</a></li>
+        <li><a href="https://github.com/Quillraven/Fleks/wiki/EntityProvider-(new-in-2.4)">EntityProvider (new in 2.4)</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/Component">Component</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/System">System</a></li>
         <li><a href="https://github.com/Quillraven/Fleks/wiki/Family">Family</a></li>
