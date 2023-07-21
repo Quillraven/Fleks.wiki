@@ -4,10 +4,10 @@ need to update your systems.
 To create a world simply call:
 
 ```Kotlin
-val world = world {}
+val world = configureWorld {}
 ```
 
-A world without any **system** doesn't make sense and that's why there is a lambda argument for the `world` DSL function
+A world without any **system** doesn't make sense and that's why there is a lambda argument for the `configureWorld` DSL function
 to configure it accordingly:
 
 - Use `entityCapacity` to set the expected maximum amount of entities. The default value is 512. The purpose of this
@@ -23,7 +23,7 @@ to configure it accordingly:
 Here is an example that creates a world for 1000 entities with one injectable, two FamilyHooks, two EntityHooks and two systems:
 
 ```Kotlin
-val w = world(entityCapacity = 1000) {
+val w = configureWorld(entityCapacity = 1000) {
     injectables {
         add(b2dWorld)
     }
