@@ -10,7 +10,7 @@ get a `family` for entities with a MoveComponent but without a DeadComponent:
 
 ```kotlin
 fun main() {
-    val world = world {}
+    val world = configureWorld {}
     val e1 = world.entity {
         it += Move(speed = 70f)
     }
@@ -46,7 +46,7 @@ Here is an example:
 
 ```kotlin
 fun main() {
-    val world = world {
+    val world = configureWorld {
         families {
             // hook that reacts on entities that have a MoveComponent and do not have a DeadComponent
             val family = family { all(Move).none(Dead) }
