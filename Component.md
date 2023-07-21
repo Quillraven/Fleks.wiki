@@ -47,7 +47,7 @@ data class Sprite(
 }
 ```
 
-Here are examples of some base functionalities you can do with components and entities in a Fleks context (=world, system, family, component- and family hooks):
+Here are examples of some base functionalities you can do with components and entities in a Fleks context (=world, system, family and family hooks):
 
 ```kotlin
 data class Position(
