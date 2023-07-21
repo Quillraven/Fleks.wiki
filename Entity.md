@@ -19,7 +19,7 @@ data class Sprite(
 }
 
 fun main() {
-    val world = world {}
+    val world = configureWorld {}
 
     val entity: Entity = world.entity {
         it += Position(5f, 5f)
@@ -58,7 +58,7 @@ class Box2dComponent : Component<Box2dComponent> {
 fun main() {
     val b2dWorld = PhysicWorld()
 
-    val world = world {
+    val world = configureWorld {
         injectables {
             add(b2dWorld)
         }
