@@ -4,7 +4,7 @@ Per default Fleks provides a recycling `EntityProvider` implementation which reu
 
 Here is an example code on how to register your own provider:
 ```kotlin
-lass CustomEntityProvider(
+class CustomEntityProvider(
     override val world: World
 ) : EntityProvider {
     // implementation omitted
