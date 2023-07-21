@@ -56,7 +56,7 @@ class DayNightSystem(
 }
 
 fun main() {
-    val world = world {
+    val world = configureWorld {
         injectables {
             // add an EventManager instance as a dependency to the world
             add(EventManager())
@@ -82,7 +82,7 @@ class NamedDependenciesSystem(
 }
 
 fun main() {
-    world {
+    configureWorld {
         injectables {
             // add two String dependencies via a specific name
             add("HighscoreKey", "hs-key")
