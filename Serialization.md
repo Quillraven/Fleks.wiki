@@ -68,4 +68,4 @@ Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussionco
 
 ### KorGE
 
-Here is an [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6334327) to an example on how to do it in KorGE.
+Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6334327) to an example on how to do it in KorGE.
