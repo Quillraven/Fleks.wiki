@@ -4,6 +4,7 @@
   <li><a href="https://github.com/Quillraven/Fleks/wiki">Welcome to Fleks</a></li>
   <li><a href="https://github.com/Quillraven/Fleks/wiki/Examples">Example games and projects</a></li>
   <li><a href="https://github.com/Quillraven/Fleks/wiki/Debugging">Debugging</a></li>
+  <li><a href="https://github.com/Quillraven/Fleks/wiki/Serialization">Serialization</a></li>
     <ul>
       <li><strong>(new) 2.x</strong></li>
       <ul>
