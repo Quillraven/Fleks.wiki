@@ -6,12 +6,14 @@ LibGDX has a built-in way of reading and writing [JSON](https://libgdx.com/wiki/
 - keys in JSON are always stored as a string
 - serializing/deserializing collections requires to pass additional information to the JSON writer/reader
 
-The first point can be solved easily by converting an `Entity` to its `id`. That way we only store the int value in the json instead of the string representation:
+The first point can be solved easily by converting an `Entity` to its `id`. That way we only store the int value in the json instead of the string representation. In the example code below this is done via `world.snapshot().mapKeys { it.key.id }`:
 - int = 0
 - string = Entity(id=0)
-The second point is also not difficult. We simply tell the `fromJson` method that we want to load a map and that the values are lists. If we don't pass the list information then LibGDX will load the components as GdxArray implementations.
 
-Here is an example code:
+The second point is also not difficult. We simply tell the `fromJson` method that we want to load a map and that the values are lists. If we don't pass the list information then LibGDX will load the components as GdxArray implementations.
+Since we converted entities to their ids before, we also need to convert them back. The example below does that via `jsonSnapshot.mapKeys { Entity(it.key.toInt()) }`.
+
+Here is the code:
 ```kotlin
 import com.badlogic.gdx.utils.Json
 import com.github.quillraven.fleks.Component
