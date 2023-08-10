@@ -62,6 +62,8 @@ fun main() {
 }
 ```
 
+Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6333673) that describes how to serialize/deserialize the components of a single entity.
+
 ### KorGE
 
 Here is an [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6334327) to an example on how to do it in KorGE.
