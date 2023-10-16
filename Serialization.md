@@ -11,7 +11,7 @@ The first point can be solved easily by converting an `Entity` to its `id`. That
 - string = Entity(id=0)
 
 The second point is also not difficult. We simply tell the `fromJson` method that we want to load a map and that the values are `Snapshot` instances.
-Since we converted entities to their ids before, we also need to convert them back. The example below does that via `jsonSnapshot.mapKeys { Entity(it.key.toInt()) }`.
+Since we converted entities to their ids before, we also need to convert them back. The example below does that via `jsonSnapshot.mapKeys { Entity(it.key.toInt(), 0u) }`.
 
 Here is the code:
 ```kotlin
