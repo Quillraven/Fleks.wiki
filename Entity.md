@@ -80,3 +80,17 @@ fun main() {
     }
 }
 ```
+
+Since Fleks 2.5 an entity is no longer a value class of an Int. It is now a data class containing the id of the entity and its version. Versioning is important when it comes to safely referencing entities in components. Because of the nature of ECS, entities usually get recycled. This is also the case in Fleks. 
+
+A tower-defense game is a good example to explain why versioning is useful. Imagine you have a tower that can target a single entity. This entity is stored in a component. If this entity now gets removed but in the same frame another entity is created (e.g. a special effect for the destroyed entity) then you will get an entity with the same id. However, the entity reference in the tower target component is now pointing at the newly created special effect entity. How does someone know if the referenced entity is still pointing at the same entity instance?
+
+That's the point where versioning comes into play. Because now we have the information how many times an entity was recycled (=version). Every time an entity gets recycled, its version is increased. Therefore, a simple `entity in world` check is sufficient to solve the tower-defense problem from above. The system for the tower target just needs to check if the entity of the component is sill in the world. If yes then the entity can be attacked and if no then a new target needs to be retrieved. Here is how an entity looks since Fleks 2.5:
+
+```kotlin
+data class Entity(val id: Int, val version: UInt) {
+    companion object {
+        val NONE = Entity(-1, 0u)
+    }
+}
+```
