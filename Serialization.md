@@ -49,18 +49,18 @@ fun main() {
     // serialize world snapshot
     var snapshot = world.snapshot().mapKeys { it.key.id }
     val json = Json().toJson(snapshot)
-    println(json) // prints: {0:[{class:com.gdx.test.Speed},{class:com.gdx.test.Position,x:3,y:3}],1:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}
+    println(json) // prints: {0:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed},{class:com.gdx.test.Position,x:3,y:3}]},1:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
 
     // clear the world
     world.removeAll(clearRecycled = true)
     println(world.numEntities) // prints: 0
 
     // deserialize world snapshot
-    val jsonSnapshot = Json().fromJson(HashMap::class.java, List::class.java, json) as Map<String, List<Component<*>>>
-    world.loadSnapshot(jsonSnapshot.mapKeys { Entity(it.key.toInt()) })
+    val jsonSnapshot = Json().fromJson(HashMap::class.java, Snapshot::class.java, json) as Map<String, Snapshot>
+    world.loadSnapshot(jsonSnapshot.mapKeys { Entity(it.key.toInt(), 0u) })
     println(world.numEntities) // prints: 2
     snapshot = world.snapshot().mapKeys { it.key.id }
-    println(Json().toJson(snapshot)) // prints: {0:[{class:com.gdx.test.Speed},{class:com.gdx.test.Position,x:3,y:3}],1:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}
+    println(Json().toJson(snapshot)) // prints: {0:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed},{class:com.gdx.test.Position,x:3,y:3}]},1:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
 }
 ```
 
