@@ -14,3 +14,5 @@ enum class MyTags : EntityTags by entityTagOf() {
     PLAYER, VISIBLE
 }
 ```
+
+Other than that, tags follow the same syntax as components meaning that you can check for an existence of a tag with the `has` function and you can also use them for `family` definitions.
