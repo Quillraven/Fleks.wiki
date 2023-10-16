@@ -64,6 +64,45 @@ fun main() {
 }
 ```
 
+The example above ignores the entity version information, which might be sufficient for your game, but in case you need it as well then here is the updated code snippet. For more details about entity version, check out the [entity wiki](https://github.com/Quillraven/Fleks/wiki/Entity).
+
+```kotlin
+fun main() {
+    val world = configureWorld { }
+
+    // create two entities with components
+    world.entity {
+        it += Position(3, 3)
+        it += Speed()
+    }
+    world.entity {
+        it += Position(1, 2)
+        it += Speed(2.5f)
+    }
+
+    // serialize world snapshot
+    var snapshot = world.snapshot()
+    val json = Json().toJson(snapshot)
+    println(json) // prints: {Entity(id=0, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:om.gdx.test.Speed},{class:om.gdx.test.Position,x:3,y:3}]},Entity(id=1, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
+
+    // clear the world
+    world.removeAll(clearRecycled = true)
+    println(world.numEntities) // prints: 0
+
+    // deserialize world snapshot
+    val jsonSnapshot = Json().fromJson(HashMap::class.java, Snapshot::class.java, json) as Map<String, Snapshot>
+    world.loadSnapshot(jsonSnapshot.mapKeys {
+        Entity(
+            it.key.substringAfter("id=").substringBefore(", ").toInt(),
+            it.key.substringAfter("version=").substringBefore(")").toUInt()
+        )
+    })
+    println(world.numEntities) // prints: 2
+    snapshot = world.snapshot()
+    println(Json().toJson(snapshot)) // prints: {Entity(id=0, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:om.gdx.test.Speed},{class:om.gdx.test.Position,x:3,y:3}]},Entity(id=1, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
+}
+```
+
 Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6333673) that describes how to serialize/deserialize the components of a single entity.
 
 ### KorGE
