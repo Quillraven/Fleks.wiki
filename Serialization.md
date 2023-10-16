@@ -113,15 +113,13 @@ fun main() {
 If you only want to serialize an entity, you can use this snippet:
 ```kotlin
 fun main() {
-    val world = configureWorld { }
-
-    val entity = world.entity {}
+    val entity = Entity(id = 1, version = 1u)
 
     val json = Json().toJson(entity)
-    println(json) // prints: {id:0}
+    println(json) // prints: {id:1,version:1}
 
     val jsonEntity = Json().fromJson(Entity::class.java, json)
-    println(jsonEntity) // prints: Entity(id=0, version=0)
+    println(jsonEntity) // prints: Entity(id=1, version=1)
 }
 ```
 
