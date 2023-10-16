@@ -10,7 +10,7 @@ The first point can be solved easily by converting an `Entity` to its `id`. That
 - int = 0
 - string = Entity(id=0)
 
-The second point is also not difficult. We simply tell the `fromJson` method that we want to load a map and that the values are lists. If we don't pass the list information then LibGDX will load the components as GdxArray implementations.
+The second point is also not difficult. We simply tell the `fromJson` method that we want to load a map and that the values are `Snapshot` instances.
 Since we converted entities to their ids before, we also need to convert them back. The example below does that via `jsonSnapshot.mapKeys { Entity(it.key.toInt()) }`.
 
 Here is the code:
