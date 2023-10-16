@@ -110,6 +110,21 @@ fun main() {
 }
 ```
 
+If you only want to serialize an entity, you can use this snippet:
+```kotlin
+fun main() {
+    val world = configureWorld { }
+
+    val entity = world.entity {}
+
+    val json = Json().toJson(entity)
+    println(json) // prints: {id:0}
+
+    val jsonEntity = Json().fromJson(Entity::class.java, json)
+    println(jsonEntity) // prints: Entity(id=0, version=0)
+}
+```
+
 Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6333673) that describes how to serialize/deserialize the components of a single entity.
 
 ### KorGE
