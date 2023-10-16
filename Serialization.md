@@ -1,4 +1,11 @@
-Serialization and Deserialization in Fleks can be achieved via the `snapshot` functionality of the `world`.
+Serialization and Deserialization in Fleks can be achieved via the `snapshot` functionality of the `world`. A `Snapshot` is a container for the [components](https://github.com/Quillraven/Fleks/wiki/Component) and [tags](https://github.com/Quillraven/Fleks/wiki/Tag) of an entity.
+
+```kotlin
+data class Snapshot(
+    val components: List<Component<*>>,
+    val tags: List<UniqueId<*>>,
+)
+```
 
 ### LibGDX
 
