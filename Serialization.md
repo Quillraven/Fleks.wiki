@@ -7,124 +7,72 @@ data class Snapshot(
 )
 ```
 
-### LibGDX
+### Kotlinx Serialization
 
-LibGDX has a built-in way of reading and writing [JSON](https://libgdx.com/wiki/utils/reading-and-writing-json). However, there are a few things to note:
-- keys in JSON are always stored as a string
-- serializing/deserializing collections requires to pass additional information to the JSON writer/reader
+Fleks uses [Kotlinx Serialization](https://kotlinlang.org/docs/serialization.html) which is the standard for Kotlin multiplatform applications. Fleks also uses the stable `Json` library.
 
-The first point can be solved easily by converting an `Entity` to its `id`. That way we only store the int value in the json instead of the string representation. In the example code below this is done via `world.snapshot().mapKeys { it.key.id }`:
-- int = 0
-- string = Entity(id=0)
-
-The second point is also not difficult. We simply tell the `fromJson` method that we want to load a map and that the values are `Snapshot` instances.
-Since we converted entities to their ids before, we also need to convert them back. The example below does that via `jsonSnapshot.mapKeys { Entity(it.key.toInt(), 0u) }`.
-
-Here is the code:
+Serializing an entity is straight forward:
 ```kotlin
-import com.badlogic.gdx.utils.Json
-import com.github.quillraven.fleks.Component
-import com.github.quillraven.fleks.ComponentType
-import com.github.quillraven.fleks.Entity
-import com.github.quillraven.fleks.configureWorld
+val entity = Entity(id = 0, version = 0u)
 
-data class Position(val x: Int = 0, val y: Int = 0) : Component<Position> {
-    override fun type(): ComponentType<Position> = Position
+// encode an entity
+val jsonStr = Json.encodeToString(entity0) // {"id":0,"version":0}
 
-    companion object : ComponentType<Position>()
-}
+// decode an entity
+val decodedEntity: Entity = Json.decodeFromString(jsonStr)
+```
 
-data class Speed(val value: Float = 1f) : Component<Speed> {
-    override fun type(): ComponentType<Speed> = Speed
+Serializing a `snapshot` requires some minor setup work. First, you need to annotate your serializable components/tags with `@Serializable`. Second, you need to register your components/tags as a subclass of `Component`/`UniqueId`. Finally, you need to configure `Json` to allow structured map keys since an entity is a combination of its id and version. Here is an example:
+
+```kotlin
+@Serializable
+data object VisibleTag : EntityTag()
+
+@Serializable
+data class Speed(val max:Int) : Component<Speed> {
+    override fun type() = Speed
 
     companion object : ComponentType<Speed>()
 }
 
+@Serializable
+data class Graphic(val texture:String) : Component<Graphic> {
+    override fun type() = Graphic
+
+    companion object : ComponentType<Graphic>()
+}
+
 fun main() {
     val world = configureWorld { }
-
-    // create two entities with components
     world.entity {
-        it += Position(3, 3)
-        it += Speed()
-    }
-    world.entity {
-        it += Position(1, 2)
-        it += Speed(2.5f)
+        it += Speed(3)
+        it += Graphic("mySprite.png")
+        it += VisibleTag
     }
 
-    // serialize world snapshot
-    var snapshot = world.snapshot().mapKeys { it.key.id }
-    val json = Json().toJson(snapshot)
-    println(json) // prints: {0:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed},{class:com.gdx.test.Position,x:3,y:3}]},1:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
+    // configure Json's serializersModule and allow structured map keys
+    val json = Json {
+        serializersModule = SerializersModule {
+            // register components
+            polymorphic(Component::class) {
+                subclass(Speed::class, Speed.serializer())
+                subclass(Graphic::class, Graphic.serializer())
+            }
 
-    // clear the world
+            // register tags
+            polymorphic(UniqueId::class) {
+                subclass(VisibleTag::class, VisibleTag.serializer())
+            }
+        }
+
+        allowStructuredMapKeys = true // to support entity id + version as a key in a map data structure
+    }
+
+    val snapshot: Map<Entity, Snapshot> = world.snapshot()
+    val snapshotJson = json.encodeToString(snapshot) // [{"id":0,"version":0},{"components":[{"type":"com.github.quillraven.fleks.Graphic","texture":"mySprite.png"},{"type":"com.github.quillraven.fleks.Speed","max":3}],"tags":[{"type":"com.github.quillraven.fleks.VisibleTag"}]}]
+
+    // clear world and load encoded snapshot from before
     world.removeAll(clearRecycled = true)
-    println(world.numEntities) // prints: 0
-
-    // deserialize world snapshot
-    val jsonSnapshot = Json().fromJson(HashMap::class.java, Snapshot::class.java, json) as Map<String, Snapshot>
-    world.loadSnapshot(jsonSnapshot.mapKeys { Entity(it.key.toInt(), 0u) })
-    println(world.numEntities) // prints: 2
-    snapshot = world.snapshot().mapKeys { it.key.id }
-    println(Json().toJson(snapshot)) // prints: {0:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed},{class:com.gdx.test.Position,x:3,y:3}]},1:{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
+    world.loadSnapshot(json.decodeFromString(snapshotJson))
 }
 ```
-
-The example above ignores the entity version information, which might be sufficient for your game, but in case you need it as well then here is the updated code snippet. For more details about entity version, check out the [entity wiki](https://github.com/Quillraven/Fleks/wiki/Entity).
-
-```kotlin
-fun main() {
-    val world = configureWorld { }
-
-    // create two entities with components
-    world.entity {
-        it += Position(3, 3)
-        it += Speed()
-    }
-    world.entity {
-        it += Position(1, 2)
-        it += Speed(2.5f)
-    }
-
-    // serialize world snapshot
-    var snapshot = world.snapshot()
-    val json = Json().toJson(snapshot)
-    println(json) // prints: {Entity(id=0, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:om.gdx.test.Speed},{class:om.gdx.test.Position,x:3,y:3}]},Entity(id=1, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
-
-    // clear the world
-    world.removeAll(clearRecycled = true)
-    println(world.numEntities) // prints: 0
-
-    // deserialize world snapshot
-    val jsonSnapshot = Json().fromJson(HashMap::class.java, Snapshot::class.java, json) as Map<String, Snapshot>
-    world.loadSnapshot(jsonSnapshot.mapKeys {
-        Entity(
-            it.key.substringAfter("id=").substringBefore(", ").toInt(),
-            it.key.substringAfter("version=").substringBefore(")").toUInt()
-        )
-    })
-    println(world.numEntities) // prints: 2
-    snapshot = world.snapshot()
-    println(Json().toJson(snapshot)) // prints: {Entity(id=0, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:om.gdx.test.Speed},{class:om.gdx.test.Position,x:3,y:3}]},Entity(id=1, version=0):{class:com.github.quillraven.fleks.Snapshot,components:[{class:com.gdx.test.Speed,value:2.5},{class:com.gdx.test.Position,x:1,y:2}]}}
-}
-```
-
-If you only want to serialize an entity, you can use this snippet:
-```kotlin
-fun main() {
-    val entity = Entity(id = 1, version = 1u)
-
-    val json = Json().toJson(entity)
-    println(json) // prints: {id:1,version:1}
-
-    val jsonEntity = Json().fromJson(Entity::class.java, json)
-    println(jsonEntity) // prints: Entity(id=1, version=1)
-}
-```
-
-Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6333673) that describes how to serialize/deserialize the components of a single entity.
-
-### KorGE
-
-Here is a [link](https://github.com/Quillraven/Fleks/discussions/97#discussioncomment-6334327) to an example on how to do it in KorGE.
