@@ -3,6 +3,8 @@ There are two systems in Fleks:
 - `IntervalSystem`: system without relation to entities
 - `IteratingSystem`: system with relation to entities of a specific component configuration
 
+----
+
 `IntervalSystem` has two optional arguments:
 
 - `interval`: defines the time in milliseconds when the system should be updated. Default is `EachFrame` which means
@@ -11,12 +13,19 @@ There are two systems in Fleks:
       time step
 - `enabled`: defines if the system will be processed or not. Default value is true
 
+There is a dedicated `onEnable` and `onDisable` method for an `IntervalSystem` that can be overridden in case you need react on `enabled` changes.
+Also, an `onInit` method can be used to add initialization logic to a system after the world's configuration is finished.
+
+----
+
 `IteratingSystem` extends `IntervalSystem` but in addition it requires you to specify the family of
 entities which the system will iterate over. There are three possibilities to define a family:
 
 - `all`: entity must have all the components specified
 - `none`: entity must not have any component specified
 - `any`: entity must have at least one of the components specified
+
+----
 
 Usually, your systems depend on certain other things like
 a [SpriteBatch](https://libgdx.com/wiki/graphics/2d/spritebatch-textureregions-and-sprites)
