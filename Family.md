@@ -74,3 +74,46 @@ fun main() {
     world -= entity2
 }
 ```
+
+----
+
+Since Fleks 2.6 there is also a new way to create a `FamilyHook` for an `IteratingSystem`. There are two interfaces:
+- `FamilyOnAdd`: a system with this interface must implement a `onAddEntity` method.
+- `FamilyOnRemove`: a system with this interface must implement a `onRemoveEntity` method.
+
+Systems that are implementing any of those two interfaces are detected automatically during world configuration and a family hook for the system's family will automatically be created. It is possible to have multiple systems iterate over the same family. Their `onAddEntity` / `onRemoveEntity` methods are called in the order of the systems of the world. If you also have a family hook defined in the world's configuration block then the logic of this hook will be called before the systems' hooks.
+
+It is important to note that this feature does not add anything new. You can achieve the same thing with the world's family hook configuration. This is just a convenience feature to make it easier to define a hook for a system's family.
+
+```kotlin
+data class Move(var speed: Float) : Component<Move> {
+    override fun type() = Move
+
+    companion object : ComponentType<Move>()
+}
+
+class System1 : IteratingSystem(family { all(Move) }), FamilyOnAdd {
+    override fun onAddEntity(entity: Entity) {
+        // ...
+    }
+}
+
+class System2 : IteratingSystem(family { all(Move) }), FamilyOnAdd {
+    override fun onAddEntity(entity: Entity) {
+        // ...
+    }
+
+}
+
+fun main() {
+    val world = configureWorld {
+        systems {
+            add(System1())
+            add(System2())
+        }
+    }
+
+    // creating an entity will call System1's onAddEntity first, and then System2's onAddEntity
+    world.entity { it += Move(speed = 3f) }
+}
+```
