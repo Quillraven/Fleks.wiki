@@ -3,6 +3,9 @@ Creating components in Fleks requires a little bit of boilerplate code. To save 
 
 The Template text I am using is:
 ```kotlin
+import com.github.quillraven.fleks.Component
+import com.github.quillraven.fleks.ComponentType
+
 class $FLEKS_COMPONENT$ : Component<$FLEKS_COMPONENT$> {
     override fun type() = $FLEKS_COMPONENT$
 
