@@ -6,6 +6,7 @@
 - In [Treasure Quest by mariorez](https://github.com/mariorez/libktx-treasure-quest) you play a hero that helps to rid the land of flying bat-like creatures to get the promised treasure chest.
 - In [Mystic Garden by Quillraven](https://github.com/Quillraven/MysticGarden/tree/kotlin) you control a hero who is searching for his girl! He woke up in a dark mystical garden and needs to collect all crystals to activate a portal that might bring him back to her.
 This game also runs in the browser using TeaVM: [Link to play](https://quillraven.github.io/MysticGarden/)
+- [Quilly Jumper by Quillraven](https://github.com/Quillraven/quillyjumper) is a little 2D-platformer game with Box2D. It also runs in the browser using TeaVM: [Link to play](https://quillraven.github.io/quillyjumper/)
 
 ## JVM
 
