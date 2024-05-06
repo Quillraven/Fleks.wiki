@@ -1,4 +1,4 @@
-To use Fleks add it as a dependency to your project. In the snippets below you will see how to add the `2.5` version. Adjust it to the [release](https://github.com/Quillraven/Fleks/releases) version that you want to use, ideally the latest:
+To use Fleks add it as a dependency to your project. In the snippets below you will see how to add the `2.7` version. Adjust it to the [release](https://github.com/Quillraven/Fleks/releases) version that you want to use, ideally the latest:
 
 #### Apache Maven
 
@@ -6,24 +6,24 @@ To use Fleks add it as a dependency to your project. In the snippets below you w
 <dependency>
   <groupId>io.github.quillraven.fleks</groupId>
   <artifactId>Fleks-jvm</artifactId>
-  <version>2.5</version>
+  <version>2.7</version>
 </dependency>
 ```
 
 #### Gradle (Groovy)
 
 ```kotlin
-implementation 'io.github.quillraven.fleks:Fleks:2.5'
+implementation 'io.github.quillraven.fleks:Fleks:2.7'
 ```
 
 #### Gradle (Kotlin)
 
 ```kotlin
-implementation("io.github.quillraven.fleks:Fleks:2.5")
+implementation("io.github.quillraven.fleks:Fleks:2.7")
 ```
 
 #### KorGE
 
 ```kotlin
-dependencyMulti("io.github.quillraven.fleks:Fleks:2.5", registerPlugin = false)
+dependencyMulti("io.github.quillraven.fleks:Fleks:2.7", registerPlugin = false)
 ```
