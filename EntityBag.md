@@ -1,4 +1,6 @@
-A bag is a common data structure in ECS world which is, in simple terms, a dynamic array. Fleks provides an `EntityBag` interface and a `MutableEntityBag` implementation. A [family](https://github.com/Quillraven/Fleks/wiki/Family) stores its entities internally also in a `MutableEntityBag` which can be accessed via `family.entities`.
+A bag is a common data structure in ECS world which is, in simple terms, a dynamic array. In Fleks an entity bag is an array that automatically resizes and has no gaps. If you remove an entity then the last entity of the bag gets moved to its location. Therefore, ordering is not granted unless you explicitly call `sort`.
+
+Fleks provides an `EntityBag` interface and a `MutableEntityBag` implementation. A [family](https://github.com/Quillraven/Fleks/wiki/Family) stores its entities internally also in a `MutableEntityBag` which can be accessed via `family.entities`.
 
 The `EntityBag` provides a lot of common Kotlin collection functionality like iteration, filtering, mapping, association, etc..
 
