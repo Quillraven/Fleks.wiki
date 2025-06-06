@@ -1,5 +1,5 @@
 ## 2.x
-
+- [Masamune by Quillraven](https://github.com/Quillraven/Masamune) is a retro style RPG with round based combat. You play Alexxius, the hero of the story and have to protect the sacred Masamune sword against evil forces.
 - In [Dinoleon by Quillraven](https://github.com/Quillraven/Dinoleon) you play a dinosaur chamaeleon creature that needs to avoid moving scanning areas by adjusting its color to the scan area's color.
 - In [Mystic Woods by Quillraven](https://github.com/Quillraven/MysticWoods/tree/fleks-2.0) you control a player in a top down adventure RPG example game. There is also a YoutTube video tutorial series linked on that repository site to go through the code step by step. **Note** that this game is an example for 1.6-JVM (=tutorial video series) and 2.0. There are two branches for this game. The fleks2 branch is the one for 2.0 API.
 - [Korge Fleks Hello World by jobe-m](https://github.com/korlibs/korge-fleks-hello-world) is a hello world template for KorGe game engine using Fleks ECS.
