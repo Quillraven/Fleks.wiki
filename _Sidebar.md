@@ -13,6 +13,7 @@
     <li><a href="https://github.com/Quillraven/Fleks/wiki/EntityProvider">EntityProvider</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/EntityBag">EntityBag</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/Component">Component</a></li>
+    <li><a href="https://github.com/Quillraven/Fleks/wiki/One-Shot-Component">One-Shot component</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/Tag">Tag</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/System">System</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/Family">Family</a></li>
