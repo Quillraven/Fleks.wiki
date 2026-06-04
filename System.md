@@ -1,3 +1,22 @@
+Here is a Live Template for an iterating system (refer to the [components](https://github.com/Quillraven/Fleks/wiki/Component) wiki for more details):
+
+The Template text I am using is:
+```kotlin
+import com.github.quillraven.fleks.Entity
+import com.github.quillraven.fleks.IteratingSystem
+import com.github.quillraven.fleks.World.Companion.family
+
+class $SYSTEM_NAME$ : IteratingSystem(
+    family = family { all($COMPONENTS$) }
+) {
+    override fun onTickEntity(entity: Entity) {
+
+    }
+}
+```
+
+----
+
 There are two systems in Fleks:
 
 - `IntervalSystem`: system without relation to entities
