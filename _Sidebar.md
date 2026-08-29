@@ -10,7 +10,7 @@
     <li><a href="https://github.com/Quillraven/Fleks/wiki/Setup">Setup</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/World">World</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity">Entity</a></li>
-    <li><a href="https://github.com/Quillraven/Fleks/wiki/Entity">EntityRef **New 2.15**</a></li>
+    <li><a href="https://github.com/Quillraven/Fleks/wiki/EntityRef">EntityRef **New 2.15**</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/EntityProvider">EntityProvider</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/EntityBag">EntityBag</a></li>
     <li><a href="https://github.com/Quillraven/Fleks/wiki/Component">Component</a></li>
