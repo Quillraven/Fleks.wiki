@@ -81,7 +81,7 @@ fun main() {
 }
 ```
 
-Since Fleks 2.5 an entity is no longer a value class of an Int. It is now a data class containing the id of the entity and its version. Versioning is important when it comes to safely referencing entities in components. Because of the nature of ECS, entities usually get recycled. This is also the case in Fleks. 
+Since Fleks 2.5 (**until Fleks 2.15! 2.15 introduced a new concept of an `EntityRef`**) an entity is no longer a value class of an Int. It is now a data class containing the id of the entity and its version. Versioning is impor**tant when it comes to safely referencing entities in components. Because of the nature of ECS, entities usually get recycled. This is also the case in Fleks. 
 
 A tower-defense game is a good example to explain why versioning is useful. Imagine you have a tower that can target a single entity. This entity is stored in a component. If this entity now gets removed but in the same frame another entity is created (e.g. a special effect for the destroyed entity) then you will get an entity with the same id. However, the entity reference in the tower target component is now pointing at the newly created special effect entity. How does someone know if the referenced entity is still pointing at the same entity instance?
 
