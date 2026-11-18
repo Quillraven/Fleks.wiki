@@ -120,10 +120,14 @@ data class Sprite(
         val SpriteForeground = componentTypeOf<Sprite>()
         val SpriteBackground = componentTypeOf<Sprite>()
     }
-}                                                                                                                                                     ```
-                                                                                                                                                            ## Working with components
-                                                                                                                                                            Here are examples of some base functionalities you can do with components and entities in a Fleks context (=world, system, family and family hooks):
-                                                                                                                                                            ```kotlin
+}
+```
+
+## Working with components
+
+Here are examples of some base functionalities you can do with components and entities in a Fleks context (=world, system, family and family hooks):
+
+```kotlin
 @FleksComponent
 data class Position(var x: Float, var y: Float)
 
@@ -164,7 +168,7 @@ fun main() {
 ### Helper functions outside of a Fleks context
 
 To use the same syntax in helper functions outside a system, declare an `EntityComponentContext` as a [context parameter](https://kotlinlang.org/docs/context-parameters.html). A `World`, any system, and the `EntityCreateContext` and `EntityUpdateContext` all are such a context:
-                                                       
+
 ```kotlin
 
 context(ctx: EntityComponentContext)
@@ -172,10 +176,12 @@ fun Entity.moveBy(dx: Float) {
     this[Position].x += dx
 }
 ```
-                                                                                                                                                         
+
 The available extensions are `get`, `getOrNull`, `contains`, `has`, `hasNo`, `configure`, `remove`, `isMarkedForRemoval`, `wasRemoved` and `getRef` for `Entity`, and the same set without `isMarkedForRemoval`, `wasRemoved` and `getRef` for `EntityRef`. Inside a Fleks context the regular member extensions take precedence, so there is no ambiguity.
-                                                                                                                                                            ## Retiring component types
-                                                                                                                                                            If component types come from code that gets unloaded at runtime (e.g. mods or hot reloading), the world would otherwise keep references to them. `retireComponentTypes` removes the given component types and tags from all entities and releases the world's references to them:
+
+## Retiring component types
+
+If component types come from code that gets unloaded at runtime (e.g. mods or hot reloading), the world would otherwise keep references to them. `retireComponentTypes` removes the given component types and tags from all entities and releases the world's references to them:
 
 ```kotlin
 // all component types and tags that the world currently knows about
@@ -183,7 +189,8 @@ val types = world.componentTypesInUse()
 
 world.retireComponentTypes(Position, Sprite.SpriteBackground)
 ```
-                                                                                                                                                            Things to keep in mind:
+
+Things to keep in mind:
 - A retired type can be used again later, but a `ComponentsHolder` retrieved before must not be used anymore.
 - `onRemove` of a component must not add a retired type again.
 - A `Family` that uses a retired type is removed together with its hooks and must not be used anymore. Re-adding a system whose family was removed throws a `FleksSystemFamilyReclaimedException`.
