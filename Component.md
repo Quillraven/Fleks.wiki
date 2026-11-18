@@ -160,18 +160,16 @@ fun main() {
     }
 }
 ```
-                                                                                                                                                            ### Helper functions outside of a Fleks context
+
+### Helper functions outside of a Fleks context
 
 To use the same syntax in helper functions outside a system, declare an `EntityComponentContext` as a [context parameter](https://kotlinlang.org/docs/context-parameters.html). A `World`, any system, and the `EntityCreateContext` and `EntityUpdateContext` all are such a context:
                                                        
-```kotlin                                                                                                                                                   context(ctx: EntityComponentContext)
+```kotlin
+
+context(ctx: EntityComponentContext)
 fun Entity.moveBy(dx: Float) {
     this[Position].x += dx
-}
-
-// usage
-with(world) {
-    entity.moveBy(2f)
 }
 ```
                                                                                                                                                          
